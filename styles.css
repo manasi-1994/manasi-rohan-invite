@@ -1,0 +1,1380 @@
+/* ==========================================================================
+   Rohan & Manasi — Mobile-First Joyful Watercolor Wedding E-Invite
+   Typography:
+     - Couple Names: Fleur De Leah (full decorative floral wedding calligraphy)
+     - Ceremony Titles & Thank you: Style Script (joyful celebratory script)
+     - Poetic Times & Blessings: Cormorant Garamond (warm serif & italics)
+     - Dates & Countdown Labels: Josefin Sans (warm, airy geometric caps)
+   ========================================================================== */
+
+:root {
+  --font-hero-deco: 'Tangerine', Georgia, cursive;
+  --font-event-script: 'Tangerine', Georgia, cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-label: 'Josefin Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Desktop museum-mat ambient backdrops per ceremony */
+  --backdrop-color: #201713;
+
+  /* Motion curves */
+  --ease-stage: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-calligraphy: cubic-bezier(0.28, 0.08, 0.22, 1);
+  --radius-soft: 10px;
+}
+
+/* Adaptive desktop backdrop tint harmonized to each painting */
+body[data-active-page="0"] { --backdrop-color: #211612; }
+body[data-active-page="1"] { --backdrop-color: #231815; }
+body[data-active-page="2"] { --backdrop-color: #26180c; }
+body[data-active-page="3"] { --backdrop-color: #0d1426; }
+body[data-active-page="4"] { --backdrop-color: #131f19; }
+body[data-active-page="5"] { --backdrop-color: #261412; }
+body[data-active-page="6"] { --backdrop-color: #1c1614; }
+
+/* Base Reset — Mobile-First Touch & Safe-Area Ready */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--backdrop-color);
+  color: #2d1812;
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(125, 22, 38, 0.2);
+  color: #211210;
+}
+
+[data-theme="sangeet"] ::selection {
+  background: rgba(242, 189, 92, 0.3);
+  color: #faf4e8;
+}
+
+:focus-visible {
+  outline: 2px solid #d4a353;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-soft);
+  background: #7d1626;
+  color: #faf4e8;
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Desktop Ambient Museum Backdrop */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 45%, rgba(255, 232, 200, 0.065), transparent 72%),
+    var(--backdrop-color);
+  transition: background-color 900ms var(--ease-stage);
+  z-index: 0;
+}
+
+/* Folio Frame — Full-bleed native mobile first, centered 9:16 on desktop */
+.folio-shell {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-scroller {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  container-type: size;
+  container-name: folio;
+}
+
+.invite-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .invite-scroller {
+    height: min(94dvh, 930px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    max-width: calc(100vw - 88px);
+    border-radius: 6px;
+    box-shadow:
+      0 34px 90px rgba(6, 4, 3, 0.62),
+      0 0 0 1px rgba(242, 214, 168, 0.18);
+  }
+}
+
+/* ==========================================================================
+   Per-Artwork Watercolor Pigment Palettes (All >= WCAG AA/AAA)
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Page 1: Opening — Wax-Seal Rosewood, Temple Teak & Deep Antique Brass */
+.stage--opening {
+  background-color: #dbd7ce;
+  --hero-color: #741522;
+  --ink: #26140f;
+  --muted: #472b20;
+  --accent: #6b4108;
+  --ornament: #7b4e0c;
+}
+
+/* Page 2: Mameru — Wet Kumkum Vermilion, Patola Emerald & Antique Brass */
+.stage--mameru {
+  background-color: #f7efdd;
+  --hero-color: #8c1524;
+  --ink: #331c14;
+  --muted: #5e3f32;
+  --accent: #16563b;
+  --ornament: #996816;
+}
+
+/* Page 3: Haldi — Sun-Baked Saffron-Ochre & Bougainvillea Rani Magenta */
+.stage--haldi {
+  background-color: #f4e5c8;
+  --hero-color: #934106;
+  --ink: #3d210e;
+  --muted: #664226;
+  --accent: #8e1248;
+  --ornament: #a1520a;
+}
+
+/* Page 4: Sangeet — Champagne Gold, Moonlight Ivory & Fairy-Light Amber */
+.stage--sangeet {
+  background-color: #1c2842;
+  --hero-color: #f8e0a8;
+  --ink: #faf4e8;
+  --muted: #dfc9d4;
+  --accent: #f2bd5c;
+  --ornament: #e8be72;
+}
+
+/* Page 5: Marathi Lagna — Deep Paithani Emerald, Auspicious Kumkum & Zari Gold */
+.stage--marathi {
+  background-color: #e1e3d6;
+  --hero-color: #0f4731;
+  --ink: #212b24;
+  --muted: #424f46;
+  --accent: #8e1726;
+  --ornament: #8a6218;
+}
+
+/* Page 6: Hastmilap — Royal Arch Crimson, Sacred Havan Amber & Temple Gold */
+.stage--hastmilap {
+  background-color: #f7e7c5;
+  --hero-color: #7d141f;
+  --ink: #331b12;
+  --muted: #603c2a;
+  --accent: #8a4206;
+  --ornament: #9b6b1a;
+}
+
+/* Page 7: Closing — Dusk Lantern Espresso & Wax-Seal Burgundy */
+.stage--closing {
+  background-color: #a59484;
+  --hero-color: #1b0f0d;
+  --ink: #1f1412;
+  --muted: #2d1e1b;
+  --accent: #5a0e1b;
+  --ornament: #5a0e1b;
+}
+
+/* Layer 1: Painted Watercolor Artwork */
+.stage__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stage__art img,
+.stage__art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stage:not(.stage--opening) .stage__art img {
+  transform: scale(1.032);
+  transition: transform 2400ms var(--ease-out-expo);
+}
+
+.stage:not(.stage--opening).is-active .stage__art img {
+  transform: scale(1);
+}
+
+/* Opening Video Layers — Pixel-locked 1:1 with zero scale jump between cover -> video -> last frame */
+.opening-end-img {
+  z-index: 0;
+}
+
+.opening-video {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.opening-cover-img {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+.stage--opening[data-opening-state="playing"] .opening-cover-img,
+.stage--opening[data-opening-state="revealed"] .opening-cover-img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage--opening[data-opening-state="revealed"] .opening-video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide Opening typography & chrome while on cover or video playback */
+body.is-intro-locked .invite-scroller {
+  overflow-y: hidden;
+  touch-action: none;
+}
+
+body.is-intro-locked .dot-rail,
+body.is-intro-locked .motion-toggle,
+body.is-intro-locked .scroll-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dot-rail,
+.motion-toggle {
+  transition: opacity 550ms ease;
+}
+
+/* Opening Moment visibility states */
+.copy-zone--blessing,
+.copy-zone--couple {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease-out-expo), transform 800ms var(--ease-out-expo);
+}
+
+.stage--opening[data-opening-state="revealed"][data-opening-moment="blessing"] .copy-zone--blessing {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.stage--opening[data-opening-state="revealed"][data-opening-moment="blessing-out"] .copy-zone--blessing {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.stage--opening[data-opening-state="revealed"][data-opening-moment="couple"] .copy-zone--couple {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Cover Screen Overlay — Sculpted Wax Seal Image Button (Zero Text Clutter)
+   ========================================================================== */
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  cursor: pointer;
+  padding: 24px;
+  transition: opacity 540ms var(--ease-out-expo), transform 540ms var(--ease-out-expo);
+}
+
+.cover-prompt {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: clamp(10.5px, 2.85cqi, 12.5px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(71, 43, 32, 0.84);
+  user-select: none;
+  animation: promptBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes promptBreath {
+  0%, 100% { opacity: 0.68; }
+  50%      { opacity: 1; }
+}
+
+.stage--opening:not([data-opening-state="cover"]) .cover-overlay {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.wax-seal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(134px, 37cqi, 174px);
+  height: clamp(134px, 37cqi, 174px);
+}
+
+.wax-seal-btn__pulse {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(116, 21, 34, 0.34);
+  animation: sealPulse 2.8s var(--ease-out-expo) infinite;
+}
+
+.wax-seal-btn__img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 14px 26px rgba(48, 16, 18, 0.3));
+  transition: transform 240ms var(--ease-out-expo), filter 240ms ease;
+}
+
+.cover-overlay:hover .wax-seal-btn__img {
+  transform: scale(1.045);
+  filter: drop-shadow(0 18px 32px rgba(48, 16, 18, 0.38));
+}
+
+.cover-overlay:active .wax-seal-btn__img {
+  transform: scale(0.95);
+}
+
+@keyframes sealPulse {
+  0%   { transform: scale(0.94); opacity: 0.72; }
+  72%  { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+/* Layer 2: Typography-Synchronized Particle Canvas */
+.stage__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Page 1: Opening — Two Spacious Moments on the Video's Last Frame
+   ========================================================================== */
+
+.copy-zone {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Moment 1: The Blessing (spacious, centered in the calm upper plaster) */
+.copy-zone--blessing {
+  left: 34%;
+  right: 8%;
+  top: 10%;
+  bottom: 42%;
+  gap: 1.9cqh;
+}
+
+/* Moment 2: The Couple (generous open space right of doorway, clear of dot rail & lanterns) */
+.copy-zone--couple {
+  left: 34%;
+  right: 10%;
+  top: 8.5%;
+  bottom: 41.5%;
+  gap: 1.45cqh;
+}
+
+.wedding-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(16px, 4.3cqi, 21px);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  margin-bottom: -0.75cqh;
+}
+
+@media (min-width: 560px) {
+  .copy-zone--blessing {
+    left: 39%;
+    right: 5%;
+    top: 10%;
+    bottom: 41%;
+  }
+  .copy-zone--couple {
+    left: 39%;
+    right: 5%;
+    top: 8.5%;
+    bottom: 41.5%;
+  }
+}
+
+.crest-motif {
+  color: var(--ornament);
+  width: clamp(48px, 13cqi, 64px);
+  height: auto;
+}
+
+.invocation {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(10.5px, 2.75cqi, 13.5px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: -0.6cqh;
+}
+
+.blessing-group,
+.host-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55cqh;
+}
+
+.blessing-lead,
+.host-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(14.5px, 3.85cqi, 19px);
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.blessing-names {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(18px, 4.85cqi, 24px);
+  line-height: 1.28;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.blessing-filigree {
+  width: clamp(68px, 18cqi, 92px);
+}
+
+.host-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(18px, 4.9cqi, 24.5px);
+  line-height: 1.25;
+  color: var(--hero-color);
+  text-wrap: balance;
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25cqh;
+  font-weight: 400;
+}
+
+.script-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+.name-decorative {
+  display: inline-block;
+  font-family: var(--font-hero-deco);
+  font-weight: 700;
+  font-size: clamp(62px, 20cqi, 98px);
+  line-height: 0.86;
+  color: var(--hero-color);
+  padding: 4px 12px 6px;
+  text-shadow: 0 1px 0 rgba(255, 246, 232, 0.6);
+  white-space: nowrap;
+}
+
+.parentage {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(12.5px, 3.2cqi, 16px);
+  line-height: 1.32;
+  color: var(--muted);
+  text-wrap: balance;
+  max-width: 30ch;
+}
+
+.amp-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0.35cqh 0 0.05cqh;
+  color: var(--accent);
+}
+
+.amp-ornament__line {
+  width: clamp(22px, 6.5cqi, 34px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ornament), transparent);
+}
+
+.amp-ornament__glyph {
+  font-family: var(--font-hero-deco);
+  font-weight: 700;
+  font-size: clamp(32px, 9.2cqi, 44px);
+  line-height: 0.85;
+}
+
+.opening-plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqh;
+  padding: 1.05cqh 12px;
+  border-top: 1px solid rgba(141, 92, 20, 0.34);
+  border-bottom: 1px solid rgba(141, 92, 20, 0.34);
+}
+
+.plaque-date {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(11px, 2.85cqi, 14px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.plaque-venue {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(12.5px, 3.2cqi, 15.5px);
+  line-height: 1.3;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Pages 2–7: Mobile-First Artwork-Mapped Copy Zones (360–430px primary)
+   ========================================================================== */
+
+/* Page 2: Mameru — Right of carved pillar, clear of dot rail */
+.copy-zone--mameru {
+  left: 21%;
+  right: 10%;
+  top: 13%;
+  bottom: 47%;
+  gap: 2.1cqh;
+}
+
+/* Page 3: Haldi — Left of bougainvillea & marigold garlands */
+.copy-zone--haldi {
+  left: 6%;
+  right: 29%;
+  top: 14%;
+  bottom: 42%;
+  gap: 2.1cqh;
+}
+
+/* Page 4: Sangeet — Twilight night sky left of fairy-light pergola */
+.copy-zone--sangeet {
+  left: 5%;
+  right: 34%;
+  top: 15%;
+  bottom: 40%;
+  gap: 2.2cqh;
+}
+
+/* Page 5: Marathi Lagna — Symmetrical center between twin teak pillars */
+.copy-zone--marathi {
+  left: 10%;
+  right: 11%;
+  top: 14%;
+  bottom: 44%;
+  gap: 2.1cqh;
+}
+
+/* Page 6: Hastmilap — Generous right clearance so the 'p' never nears edge! */
+.copy-zone--hastmilap {
+  left: 23%;
+  right: 12%;
+  top: 22%;
+  bottom: 40%;
+  gap: 2.0cqh;
+}
+
+/* Page 7: Closing — Warm dusk wall left of lamp-lit doorway */
+.copy-zone--closing {
+  left: 5.5%;
+  right: 29%;
+  top: 9%;
+  bottom: 46%;
+  gap: 1.55cqh;
+}
+
+/* Desktop 9:16 exact frame adjustments */
+@media (min-width: 560px) {
+  .copy-zone--mameru {
+    left: 25%;
+    right: 6%;
+    top: 13%;
+  }
+  .copy-zone--haldi {
+    left: 6%;
+    right: 32%;
+    top: 13%;
+  }
+  .copy-zone--sangeet {
+    left: 6%;
+    right: 37%;
+    top: 15%;
+  }
+  .copy-zone--marathi {
+    left: 13%;
+    right: 13%;
+    top: 13%;
+  }
+  .copy-zone--hastmilap {
+    left: 31%;
+    right: 7.5%;
+    top: 22%;
+  }
+  .copy-zone--closing {
+    left: 6%;
+    right: 32%;
+    top: 8.5%;
+    bottom: 46%;
+  }
+}
+
+/* ==========================================================================
+   Pages 2–6: Tangerine Calligraphic Ceremony Titles
+   ========================================================================== */
+
+.ceremony-script {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-event-script);
+  font-weight: 700;
+  font-size: clamp(66px, 21.5cqi, 106px);
+  line-height: 0.9;
+  color: var(--hero-color);
+  padding: 6px 18px 8px;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(255, 248, 236, 0.45);
+}
+
+.stage--marathi .ceremony-script {
+  font-size: clamp(60px, 19.2cqi, 94px);
+  line-height: 0.92;
+}
+
+/* Tangerine Hastmilap scaled with ample right breathing room */
+.stage--hastmilap .ceremony-script {
+  font-size: clamp(58px, 18.2cqi, 90px);
+  white-space: nowrap;
+  padding: 6px 16px 8px;
+}
+
+.stage--sangeet .ceremony-script {
+  text-shadow: 0 0 26px rgba(242, 189, 92, 0.32);
+}
+
+.filigree {
+  color: var(--ornament);
+  width: clamp(78px, 21cqi, 108px);
+  height: auto;
+  transform-origin: center;
+}
+
+.ceremony-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25cqh;
+}
+
+.detail-date {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(11px, 2.85cqi, 14px);
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.detail-time {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(20px, 5.4cqi, 28px);
+  line-height: 1.2;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.stage--sangeet .detail-date {
+  letter-spacing: 0.18em;
+}
+
+.stage--sangeet .detail-time {
+  text-shadow: 0 0 18px rgba(242, 189, 92, 0.28);
+}
+
+/* ==========================================================================
+   Page 7: Closing Blessing, Tangerine Signature & "Time till we meet"
+   ========================================================================== */
+
+.closing-message {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(14.5px, 3.85cqi, 18.5px);
+  line-height: 1.44;
+  color: var(--ink);
+  text-wrap: pretty;
+  max-width: 23ch;
+  text-shadow: 0 1px 10px rgba(215, 200, 184, 0.35);
+}
+
+.closing-script {
+  display: inline-block;
+  font-family: var(--font-event-script);
+  font-weight: 700;
+  font-size: clamp(56px, 17.5cqi, 86px);
+  line-height: 0.94;
+  white-space: nowrap;
+  color: var(--hero-color);
+  padding: 2px 14px 4px;
+  text-shadow: 0 1px 14px rgba(236, 218, 196, 0.35);
+}
+
+.closing-signoff {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(11px, 2.85cqi, 14px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Live Heirloom Countdown Plaque — Printed directly on the dusk plaster */
+.countdown-box {
+  margin-top: 0.9cqh;
+  padding: 1.25cqh 8px 1.35cqh;
+  border-top: 1px solid rgba(90, 14, 27, 0.36);
+  border-bottom: 1px solid rgba(90, 14, 27, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75cqh;
+  width: 100%;
+  max-width: min(256px, 94%);
+}
+
+.countdown-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(14px, 3.6cqi, 17.5px);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(5px, 1.8cqi, 10px);
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(32px, 9.2cqi, 44px);
+}
+
+.countdown-num {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(20px, 5.6cqi, 28px);
+  line-height: 1;
+  color: var(--hero-color);
+}
+
+.countdown-unit-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(8.5px, 2.1cqi, 10.5px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.countdown-sep {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 4.2cqi, 22px);
+  color: rgba(90, 14, 27, 0.55);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   Slow, Regal, Appreciable Typography Choreography
+   (Timings locked 1:1 with app.js per-page particle directors!)
+   ========================================================================== */
+
+html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-1,
+html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-2,
+html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-4,
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-wedding-lead,
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-parent-1,
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-parent-2,
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-amp,
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-plaque,
+html.js-ready .stage:not(.is-active) .anim-line-1,
+html.js-ready .stage:not(.is-active) .anim-line-2,
+html.js-ready .stage:not(.is-active) .anim-beat-1,
+html.js-ready .stage:not(.is-active) .anim-beat-2,
+html.js-ready .stage:not(.is-active) .anim-rise-1,
+html.js-ready .stage:not(.is-active) .anim-rise-2,
+html.js-ready .stage:not(.is-active) .anim-rise-3 {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-3,
+html.js-ready .stage:not(.is-active) .anim-filigree,
+html.js-ready .stage:not(.is-active) .anim-filigree-close {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* --- PAGE 1 MOMENT 1: THE BLESSING (~5s display) --- */
+html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-1 {
+  animation: glowSettle 900ms var(--ease-out-expo) 180ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-2 {
+  animation: gentleRise 950ms var(--ease-out-expo) 650ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-3 {
+  animation: drawFiligree 750ms var(--ease-out-expo) 1250ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-4 {
+  animation: gentleRise 950ms var(--ease-out-expo) 1600ms both;
+}
+
+/* --- PAGE 1 MOMENT 2: THE COUPLE (stays on screen; synced to JS golden pen nib!) --- */
+html.js-ready .stage--opening:not([data-opening-moment="couple"]) .name-decorative {
+  opacity: 0;
+  clip-path: inset(-12% 100% -12% 0);
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .anim-wedding-lead {
+  animation: glowSettle 750ms var(--ease-out-expo) 80ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .name-decorative--first {
+  animation: calligraphyPen 1700ms var(--ease-calligraphy) 200ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .anim-parent-1 {
+  animation: gentleRise 850ms var(--ease-out-expo) 1150ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .anim-amp {
+  animation: glowSettle 800ms var(--ease-out-expo) 1350ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .name-decorative--second {
+  animation: calligraphyPen 1700ms var(--ease-calligraphy) 1600ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .anim-parent-2 {
+  animation: gentleRise 850ms var(--ease-out-expo) 2550ms both;
+}
+html.js-ready .stage--opening[data-opening-moment="couple"] .anim-plaque {
+  animation: gentleRise 950ms var(--ease-out-expo) 2950ms both;
+}
+
+/* --- PAGE 2: MAMERU (Slow wet kumkum ink bloom: 0.45s -> 2.25s) --- */
+html.js-ready .stage--mameru:not(.is-active) .ceremony-script--mameru {
+  opacity: 0;
+  clip-path: inset(-12% 100% -12% 0);
+  filter: blur(2.5px);
+}
+html.js-ready .stage--mameru.is-active .ceremony-script--mameru {
+  animation: wetInkBloom 1800ms var(--ease-calligraphy) 450ms both;
+}
+
+/* --- PAGE 3: HALDI (Slow sun-warmed turmeric glow: 0.45s -> 2.35s) --- */
+html.js-ready .stage--haldi:not(.is-active) .ceremony-script--haldi {
+  opacity: 0;
+  color: #d4890a;
+  transform: translateY(14px);
+}
+html.js-ready .stage--haldi.is-active .ceremony-script--haldi {
+  animation: haldiSunWarm 1900ms var(--ease-out-expo) 450ms both;
+}
+
+/* --- PAGE 4: SANGEET (Luminous light sweep + musical beats: 2.15s, 2.75s) --- */
+html.js-ready .stage--sangeet:not(.is-active) .ceremony-script--sangeet {
+  opacity: 0;
+  clip-path: inset(-12% 100% -12% 0);
+}
+html.js-ready .stage--sangeet.is-active .ceremony-script--sangeet {
+  animation: sangeetSweep 1700ms var(--ease-calligraphy) 450ms both;
+}
+html.js-ready .stage--sangeet.is-active .anim-filigree {
+  animation: drawFiligree 850ms var(--ease-out-expo) 1850ms both;
+}
+html.js-ready .stage--sangeet.is-active .anim-beat-1 {
+  animation: gentleRise 800ms var(--ease-out-expo) 2150ms both;
+}
+html.js-ready .stage--sangeet.is-active .anim-beat-2 {
+  animation: gentleRise 800ms var(--ease-out-expo) 2750ms both;
+}
+
+/* --- PAGE 5: MARATHI LAGNA (Slow center-outward antarpat parting: 0.45s -> 2.35s) --- */
+html.js-ready .stage--marathi:not(.is-active) .ceremony-script--marathi {
+  opacity: 0;
+  clip-path: inset(-12% 50% -12% 50%);
+}
+html.js-ready .stage--marathi.is-active .ceremony-script--marathi {
+  animation: antarpatPart 1900ms var(--ease-out-expo) 450ms both;
+}
+
+/* --- PAGE 6: HASTMILAP (Warm diagonal sunbeam & firelight reveal: 0.45s -> 2.30s) --- */
+html.js-ready .stage--hastmilap:not(.is-active) .ceremony-script--hastmilap {
+  opacity: 0;
+  clip-path: inset(-12% 100% -12% 0);
+}
+html.js-ready .stage--hastmilap.is-active .ceremony-script--hastmilap {
+  animation: sunbeamReveal 1850ms var(--ease-calligraphy) 450ms both;
+}
+
+/* Shared graceful details cascade for Pages 2, 3, 5, 6 */
+html.js-ready .stage.is-active .anim-filigree {
+  animation: drawFiligree 850ms var(--ease-out-expo) 1950ms both;
+}
+html.js-ready .stage.is-active .anim-line-1 {
+  animation: gentleRise 850ms var(--ease-out-expo) 2250ms both;
+}
+html.js-ready .stage.is-active .anim-line-2 {
+  animation: gentleRise 850ms var(--ease-out-expo) 2750ms both;
+}
+
+/* --- PAGE 7: CLOSING (Warm blessing -> Thank you signature -> Live countdown) --- */
+html.js-ready .stage--closing:not(.is-active) .anim-thanks {
+  opacity: 0;
+  clip-path: inset(-12% 100% -12% 0);
+}
+html.js-ready .stage--closing.is-active .anim-rise-1 {
+  animation: gentleRise 1100ms var(--ease-out-expo) 350ms both;
+}
+html.js-ready .stage--closing.is-active .anim-filigree-close {
+  animation: drawFiligree 800ms var(--ease-out-expo) 1250ms both;
+}
+html.js-ready .stage--closing.is-active .anim-thanks {
+  animation: calligraphyPen 1700ms var(--ease-calligraphy) 1600ms both;
+}
+html.js-ready .stage--closing.is-active .anim-rise-2 {
+  animation: gentleRise 850ms var(--ease-out-expo) 2850ms both;
+}
+html.js-ready .stage--closing.is-active .anim-rise-3 {
+  animation: gentleRise 900ms var(--ease-out-expo) 3250ms both;
+}
+
+/* Keyframes */
+@keyframes glowSettle {
+  0%   { opacity: 0; filter: blur(3px); transform: translateY(6px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes gentleRise {
+  0%   { opacity: 0; transform: translateY(12px); filter: blur(1.5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes drawFiligree {
+  0%   { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes calligraphyPen {
+  0%   { opacity: 0.25; clip-path: inset(-12% 100% -12% 0); }
+  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); }
+}
+
+@keyframes wetInkBloom {
+  0%   { opacity: 0.2; clip-path: inset(-12% 100% -12% 0); filter: blur(2.5px); }
+  65%  { opacity: 0.92; filter: blur(0.6px); }
+  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); filter: blur(0); }
+}
+
+@keyframes haldiSunWarm {
+  0%   { opacity: 0; color: #da8f0d; transform: translateY(14px); text-shadow: 0 0 28px rgba(235, 166, 26, 0.65); }
+  45%  { opacity: 1; color: #b86607; transform: translateY(2px); text-shadow: 0 0 22px rgba(235, 166, 26, 0.45); }
+  100% { opacity: 1; color: var(--hero-color); transform: translateY(0); text-shadow: 0 1px 0 rgba(255, 248, 236, 0.45); }
+}
+
+@keyframes sangeetSweep {
+  0%   { opacity: 0.2; clip-path: inset(-12% 100% -12% 0); text-shadow: 0 0 34px rgba(248, 214, 128, 0.85); }
+  60%  { opacity: 1; text-shadow: 0 0 32px rgba(248, 214, 128, 0.6); }
+  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); text-shadow: 0 0 24px rgba(242, 189, 92, 0.28); }
+}
+
+@keyframes antarpatPart {
+  0%   { opacity: 0.2; clip-path: inset(-12% 50% -12% 50%); filter: blur(1.5px); }
+  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); filter: blur(0); }
+}
+
+@keyframes sunbeamReveal {
+  0%   { opacity: 0.2; clip-path: inset(-12% 100% -12% 0); text-shadow: 0 0 24px rgba(232, 164, 52, 0.55); }
+  65%  { opacity: 1; text-shadow: 0 0 14px rgba(232, 164, 52, 0.3); }
+  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); text-shadow: 0 1px 0 rgba(255, 248, 236, 0.45); }
+}
+
+/* ==========================================================================
+   Persistent Bottom Scroll Indicator (Pages 1–6; hidden on Closing & Cover)
+   ========================================================================== */
+
+.scroll-cue {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 420ms ease;
+}
+
+@media (min-width: 560px) {
+  .scroll-cue {
+    bottom: max(22px, calc(50dvh - min(94dvh, 930px) / 2 + 10px));
+  }
+}
+
+.scroll-cue__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(34, 21, 18, 0.78);
+  border: 1px solid rgba(235, 198, 122, 0.42);
+  color: #faf4e8;
+  box-shadow: 0 6px 18px rgba(18, 10, 8, 0.26);
+  transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
+}
+
+body[data-active-page="3"] .scroll-cue__pill {
+  background: rgba(18, 28, 52, 0.8);
+  border-color: rgba(242, 189, 92, 0.48);
+}
+
+.scroll-cue:hover .scroll-cue__pill {
+  background: rgba(34, 21, 18, 0.94);
+  transform: translateY(-2px);
+}
+
+.scroll-cue__label {
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.scroll-cue__chevron {
+  animation: cueBob 2.4s ease-in-out infinite;
+}
+
+@keyframes cueBob {
+  0%, 100% { transform: translateY(-1px); opacity: 0.72; }
+  50%      { transform: translateY(2px); opacity: 1; }
+}
+
+/* Hide scroll cue on the final Closing page (page 6, 0-indexed) */
+body[data-active-page="6"] .scroll-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Seven-Dot Navigation Rail — Sleek & Tight to Edge on Mobile
+   ========================================================================== */
+
+.dot-rail {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .dot-rail {
+    right: max(14px, calc(50vw - min(94dvh, 930px) * 9 / 32 - 52px));
+  }
+}
+
+.dot-rail__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (min-width: 560px) {
+  .dot-rail__btn {
+    width: 44px;
+    height: 36px;
+  }
+}
+
+.dot-rail__pip {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 999px;
+  background-color: rgba(45, 24, 18, 0.34);
+  box-shadow: 0 0 0 1px rgba(255, 248, 238, 0.52);
+  transition:
+    height 280ms var(--ease-out-expo),
+    background-color 280ms ease,
+    transform 220ms var(--ease-out-expo);
+}
+
+.dot-rail__btn:hover .dot-rail__pip {
+  transform: scale(1.35);
+}
+
+.dot-rail__btn.is-current .dot-rail__pip {
+  height: 17px;
+  background-color: #c9943e;
+  box-shadow: 0 0 0 1px rgba(45, 24, 18, 0.25);
+}
+
+@media (min-width: 560px) {
+  .dot-rail__pip {
+    width: 6px;
+    height: 6px;
+    background-color: rgba(246, 236, 220, 0.34);
+    box-shadow: none;
+  }
+  .dot-rail__btn.is-current .dot-rail__pip {
+    height: 18px;
+    background-color: #e6ba66;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 559px) {
+  body[data-active-page="3"] .dot-rail__pip {
+    background-color: rgba(250, 244, 232, 0.44);
+    box-shadow: 0 0 0 1px rgba(18, 26, 48, 0.45);
+  }
+  body[data-active-page="3"] .dot-rail__btn.is-current .dot-rail__pip {
+    background-color: #f2bd5c;
+  }
+}
+
+/* ==========================================================================
+   Discreet Motion Pause Control
+   ========================================================================== */
+
+.motion-toggle {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top, 8px));
+  right: 4px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(45, 24, 18, 0.52);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.motion-toggle:hover {
+  color: rgba(45, 24, 18, 0.92);
+  background-color: rgba(247, 239, 224, 0.48);
+}
+
+.motion-toggle__icon--play {
+  display: none;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon--pause {
+  display: none;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon--play {
+  display: block;
+}
+
+@media (min-width: 560px) {
+  .motion-toggle {
+    top: 16px;
+    right: 16px;
+    color: rgba(246, 236, 220, 0.56);
+  }
+  .motion-toggle:hover {
+    color: #faf4e8;
+    background-color: rgba(246, 236, 220, 0.12);
+  }
+}
+
+@media (max-width: 559px) {
+  body[data-active-page="3"] .motion-toggle {
+    color: rgba(250, 244, 232, 0.68);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .stage *,
+  .stage__art img,
+  .scroll-cue__chevron {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+
+  html.js-ready .stage .anim-line-1,
+  html.js-ready .stage .anim-line-2,
+  html.js-ready .stage .anim-beat-1,
+  html.js-ready .stage .anim-beat-2,
+  html.js-ready .stage .anim-rise-1,
+  html.js-ready .stage .anim-rise-2,
+  html.js-ready .stage .anim-rise-3,
+  html.js-ready .stage .anim-filigree,
+  html.js-ready .stage .anim-filigree-close,
+  html.js-ready .stage .ceremony-script,
+  html.js-ready .stage .anim-thanks,
+  html.js-ready .stage .name-decorative,
+  html.js-ready .stage .anim-wedding-lead,
+  html.js-ready .stage .anim-parent-1,
+  html.js-ready .stage .anim-parent-2,
+  html.js-ready .stage .anim-amp,
+  html.js-ready .stage .anim-plaque {
+    opacity: 1 !important;
+  }
+
+  .stage__particles,
+  .motion-toggle {
+    display: none !important;
+  }
+}
