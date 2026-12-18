@@ -36,14 +36,14 @@
     'Mameru',
     'Haldi',
     'Sangeet',
-    'Marathi Lagna',
+    'Shubh Vivah',
     'Hastmilap',
     'Closing',
   ];
 
   const TRANSITION_MS = 900;
-  const BLESSING_FADE_OUT_MS = 4300;
-  const COUPLE_START_MS = 5050;
+  const BLESSING_FADE_OUT_MS = 7300;
+  const COUPLE_START_MS = 8050;
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let openingState = openingStage ? (openingStage.dataset.openingState || 'cover') : 'revealed';
@@ -57,7 +57,7 @@
 
   /* ------------------------------------------------------------------------
      Opening Video & Two-Moment Director:
-     Cover (wax seal) -> Play MP4 -> Last Frame -> Moment 1 (5s) -> Moment 2
+     Cover (wax seal) -> Play MP4 (7s, muted) -> Last Frame -> Moment 1 (8s) -> Moment 2
      ------------------------------------------------------------------------ */
   function clearOpeningTimers() {
     while (openingTimers.length) {
@@ -131,15 +131,11 @@
       openingVideo.currentTime = 0;
     } catch (_) {}
 
-    openingVideo.muted = false;
+    openingVideo.muted = true;
     const playPromise = openingVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function () {
-        // Fallback to muted playback if browser policy blocks unmuted audio
-        openingVideo.muted = true;
-        openingVideo.play().catch(function () {
-          revealOpening();
-        });
+        revealOpening();
       });
     }
   }
@@ -175,9 +171,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Live Countdown: "Time till we meet" -> 2nd February 2027, 10:30 AM IST
+     Live Countdown: "Time till we meet" -> 2nd February 2027, 7:00 AM IST
      ------------------------------------------------------------------------ */
-  const TARGET_EPOCH = new Date('2027-02-02T10:30:00+05:30').getTime();
+  const TARGET_EPOCH = new Date('2027-02-02T07:00:00+05:30').getTime();
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
   const cdMins = document.getElementById('cdMins');
