@@ -370,17 +370,49 @@
     { passive: false }
   );
 
+  let scrollSettleTimer = null;
+
+  function onScrollSettled() {
+    scrollSettleTimer = null;
+    if (isTransitioning || openingState !== 'revealed') return;
+
+    // Sync activeIndex to the closest stage in case mobile touch momentum skipped an observer frame
+    let nearest = activeIndex;
+    let bestDist = Infinity;
+    for (let i = 0; i < stages.length; i++) {
+      const dist = Math.abs(scroller.scrollTop - stages[i].offsetTop);
+      if (dist < bestDist) {
+        bestDist = dist;
+        nearest = i;
+      }
+    }
+
+    if (nearest !== activeIndex) {
+      setActiveStage(nearest);
+    } else {
+      scheduleScrollPrompt();
+    }
+  }
+
   scroller.addEventListener(
     'scroll',
     function () {
       if (isTransitioning || openingState !== 'revealed') return;
-      const currentStage = stages[activeIndex];
-      if (currentStage && Math.abs(scroller.scrollTop - currentStage.offsetTop) > 12) {
-        hideScrollPrompt();
-      }
+      hideScrollPrompt();
+      if (scrollSettleTimer !== null) clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = setTimeout(onScrollSettled, 200);
     },
     { passive: true }
   );
+
+  scroller.addEventListener('scrollend', function () {
+    if (isTransitioning || openingState !== 'revealed') return;
+    if (scrollSettleTimer !== null) {
+      clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = null;
+    }
+    onScrollSettled();
+  });
 
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
