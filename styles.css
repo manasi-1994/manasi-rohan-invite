@@ -25,12 +25,13 @@
 
 /* Adaptive desktop backdrop tint harmonized to each painting */
 body[data-active-page="0"] { --backdrop-color: #211612; }
-body[data-active-page="1"] { --backdrop-color: #231815; }
-body[data-active-page="2"] { --backdrop-color: #26180c; }
-body[data-active-page="3"] { --backdrop-color: #0d1426; }
-body[data-active-page="4"] { --backdrop-color: #131f19; }
-body[data-active-page="5"] { --backdrop-color: #261412; }
-body[data-active-page="6"] { --backdrop-color: #1c1614; }
+body[data-active-page="1"] { --backdrop-color: #211612; }
+body[data-active-page="2"] { --backdrop-color: #231815; }
+body[data-active-page="3"] { --backdrop-color: #26180c; }
+body[data-active-page="4"] { --backdrop-color: #0d1426; }
+body[data-active-page="5"] { --backdrop-color: #131f19; }
+body[data-active-page="6"] { --backdrop-color: #261412; }
+body[data-active-page="7"] { --backdrop-color: #1c1614; }
 
 /* Base Reset — Mobile-First Touch & Safe-Area Ready */
 *, *::before, *::after {
@@ -172,8 +173,9 @@ html, body {
   isolation: isolate;
 }
 
-/* Page 1: Opening — Wax-Seal Rosewood, Temple Teak & Deep Antique Brass */
-.stage--opening {
+/* Stages 0 & 1 (1a & 1b): Opening — Wax-Seal Rosewood, Temple Teak & Deep Antique Brass */
+.stage--opening,
+.stage--couple {
   background-color: #dbd7ce;
   --hero-color: #741522;
   --ink: #26140f;
@@ -300,48 +302,39 @@ html, body {
   pointer-events: none;
 }
 
-/* Hide Opening typography & chrome while on cover or video playback */
+/* Hide Opening typography & navigation chrome while on cover or video playback */
 body.is-intro-locked .invite-scroller {
   overflow-y: hidden;
   touch-action: none;
 }
 
 body.is-intro-locked .dot-rail,
-body.is-intro-locked .motion-toggle,
-body.is-intro-locked .scroll-cue {
+body.is-intro-locked .motion-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hide bottom-left audio button only on the Cover screen (appears once music starts) */
+body.is-cover-active .audio-toggle {
   opacity: 0;
   pointer-events: none;
 }
 
 .dot-rail,
-.motion-toggle {
-  transition: opacity 550ms ease;
+.motion-toggle,
+.audio-toggle {
+  transition: opacity 550ms ease, transform 220ms var(--ease-out-expo), background-color 220ms ease;
 }
 
-/* Opening Moment visibility states */
-.copy-zone--blessing,
-.copy-zone--couple {
+/* Hide Scene 1a blessing text until video completes */
+.stage--opening:not([data-opening-state="revealed"]) .copy-zone--blessing {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 800ms var(--ease-out-expo), transform 800ms var(--ease-out-expo);
 }
 
-.stage--opening[data-opening-state="revealed"][data-opening-moment="blessing"] .copy-zone--blessing {
+.stage--opening[data-opening-state="revealed"] .copy-zone--blessing {
   opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.stage--opening[data-opening-state="revealed"][data-opening-moment="blessing-out"] .copy-zone--blessing {
-  opacity: 0;
-  transform: translateY(-10px);
-  pointer-events: none;
-}
-
-.stage--opening[data-opening-state="revealed"][data-opening-moment="couple"] .copy-zone--couple {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+  transition: opacity 700ms var(--ease-out-expo);
 }
 
 /* ==========================================================================
@@ -695,9 +688,9 @@ body.is-intro-locked .scroll-cue {
 .copy-zone--closing {
   left: 5.5%;
   right: 29%;
-  top: 9%;
-  bottom: 46%;
-  gap: 1.55cqh;
+  top: 7.5%;
+  bottom: 39%;
+  gap: 1.3cqh;
 }
 
 /* Desktop 9:16 exact frame adjustments */
@@ -730,8 +723,8 @@ body.is-intro-locked .scroll-cue {
   .copy-zone--closing {
     left: 6%;
     right: 32%;
-    top: 8.5%;
-    bottom: 46%;
+    top: 7.5%;
+    bottom: 39%;
   }
 }
 
@@ -913,75 +906,113 @@ body.is-intro-locked .scroll-cue {
   transform: translateY(-4px);
 }
 
+.directions-btn {
+  margin-top: 0.7cqh;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(90, 14, 27, 0.88);
+  border: 1px solid rgba(235, 198, 122, 0.52);
+  color: #faf4e8;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: clamp(10px, 2.55cqi, 12px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(34, 14, 14, 0.24);
+  transition: transform 220ms var(--ease-out-expo), background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.directions-btn:hover {
+  background: rgba(110, 18, 34, 0.96);
+  transform: translateY(-1.5px);
+  box-shadow: 0 11px 24px rgba(34, 14, 14, 0.32);
+}
+
+.directions-btn:active {
+  transform: scale(0.96);
+}
+
+.directions-btn__icon {
+  flex-shrink: 0;
+  color: #f3d08b;
+}
+
 /* ==========================================================================
    Slow, Regal, Appreciable Typography Choreography
    (Timings locked 1:1 with app.js per-page particle directors!)
    ========================================================================== */
 
-html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-1,
-html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-2,
-html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-4,
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-wedding-lead,
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-parent-1,
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-parent-2,
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-amp,
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .anim-plaque,
+html.js-ready .stage--opening:not(.is-active) .anim-b-1,
+html.js-ready .stage--opening:not(.is-active) .anim-b-2,
+html.js-ready .stage--opening:not(.is-active) .anim-b-4,
+html.js-ready .stage--couple:not(.is-active) .anim-wedding-lead,
+html.js-ready .stage--couple:not(.is-active) .anim-parent-1,
+html.js-ready .stage--couple:not(.is-active) .anim-parent-2,
+html.js-ready .stage--couple:not(.is-active) .anim-amp,
+html.js-ready .stage--couple:not(.is-active) .anim-plaque,
 html.js-ready .stage:not(.is-active) .anim-line-1,
 html.js-ready .stage:not(.is-active) .anim-line-2,
 html.js-ready .stage:not(.is-active) .anim-beat-1,
 html.js-ready .stage:not(.is-active) .anim-beat-2,
 html.js-ready .stage:not(.is-active) .anim-rise-1,
 html.js-ready .stage:not(.is-active) .anim-rise-2,
-html.js-ready .stage:not(.is-active) .anim-rise-3 {
+html.js-ready .stage:not(.is-active) .anim-rise-3,
+html.js-ready .stage:not(.is-active) .anim-rise-4 {
   opacity: 0;
   transform: translateY(12px);
 }
 
-html.js-ready .stage--opening:not([data-opening-moment="blessing"]):not([data-opening-moment="blessing-out"]) .anim-b-3,
+html.js-ready .stage--opening:not(.is-active) .anim-b-3,
 html.js-ready .stage:not(.is-active) .anim-filigree,
 html.js-ready .stage:not(.is-active) .anim-filigree-close {
   opacity: 0;
   transform: scaleX(0);
 }
 
-/* --- PAGE 1 MOMENT 1: THE BLESSING (~5s display) --- */
-html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-1 {
+/* --- STAGE 0 (1a): THE BLESSING (stays until guest scrolls) --- */
+html.js-ready .stage--opening[data-opening-state="revealed"].is-active .anim-b-1 {
   animation: glowSettle 900ms var(--ease-out-expo) 180ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-2 {
+html.js-ready .stage--opening[data-opening-state="revealed"].is-active .anim-b-2 {
   animation: gentleRise 950ms var(--ease-out-expo) 650ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-3 {
+html.js-ready .stage--opening[data-opening-state="revealed"].is-active .anim-b-3 {
   animation: drawFiligree 750ms var(--ease-out-expo) 1250ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="blessing"] .anim-b-4 {
+html.js-ready .stage--opening[data-opening-state="revealed"].is-active .anim-b-4 {
   animation: gentleRise 950ms var(--ease-out-expo) 1600ms both;
 }
 
-/* --- PAGE 1 MOMENT 2: THE COUPLE (stays on screen; synced to JS golden pen nib!) --- */
-html.js-ready .stage--opening:not([data-opening-moment="couple"]) .name-decorative {
+/* --- STAGE 1 (1b): WEDDING OF ROHAN & MANASI (on scroll; synced to JS golden pen nib!) --- */
+html.js-ready .stage--couple:not(.is-active) .name-decorative {
   opacity: 0;
   clip-path: inset(-12% 100% -12% 0);
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .anim-wedding-lead {
+html.js-ready .stage--couple.is-active .anim-wedding-lead {
   animation: glowSettle 750ms var(--ease-out-expo) 80ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .name-decorative--first {
+html.js-ready .stage--couple.is-active .name-decorative--first {
   animation: calligraphyPen 1700ms var(--ease-calligraphy) 200ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .anim-parent-1 {
+html.js-ready .stage--couple.is-active .anim-parent-1 {
   animation: gentleRise 850ms var(--ease-out-expo) 1150ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .anim-amp {
+html.js-ready .stage--couple.is-active .anim-amp {
   animation: glowSettle 800ms var(--ease-out-expo) 1350ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .name-decorative--second {
+html.js-ready .stage--couple.is-active .name-decorative--second {
   animation: calligraphyPen 1700ms var(--ease-calligraphy) 1600ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .anim-parent-2 {
+html.js-ready .stage--couple.is-active .anim-parent-2 {
   animation: gentleRise 850ms var(--ease-out-expo) 2550ms both;
 }
-html.js-ready .stage--opening[data-opening-moment="couple"] .anim-plaque {
+html.js-ready .stage--couple.is-active .anim-plaque {
   animation: gentleRise 950ms var(--ease-out-expo) 2950ms both;
 }
 
@@ -1072,6 +1103,9 @@ html.js-ready .stage--closing.is-active .anim-rise-2 {
 html.js-ready .stage--closing.is-active .anim-rise-3 {
   animation: gentleRise 900ms var(--ease-out-expo) 3250ms both;
 }
+html.js-ready .stage--closing.is-active .anim-rise-4 {
+  animation: gentleRise 850ms var(--ease-out-expo) 3650ms both;
+}
 
 /* Keyframes */
 @keyframes glowSettle {
@@ -1124,82 +1158,162 @@ html.js-ready .stage--closing.is-active .anim-rise-3 {
 }
 
 /* ==========================================================================
-   Persistent Bottom Scroll Indicator (Pages 1–6; hidden on Closing & Cover)
+   Centered Pure-Graphic Scroll Prompt (Fades in after 10s idle on Stages 0–6)
    ========================================================================== */
 
-.scroll-cue {
+.scroll-prompt {
   position: fixed;
-  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: 22;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px;
+  width: 72px;
+  height: 72px;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition: opacity 420ms ease;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 560ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
 }
 
-@media (min-width: 560px) {
-  .scroll-cue {
-    bottom: max(22px, calc(50dvh - min(94dvh, 930px) / 2 + 10px));
-  }
+.scroll-prompt.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
 }
 
-.scroll-cue__pill {
+.scroll-prompt__badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 29px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(34, 21, 18, 0.78);
-  border: 1px solid rgba(235, 198, 122, 0.42);
-  color: #faf4e8;
-  box-shadow: 0 6px 18px rgba(18, 10, 8, 0.26);
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(28, 17, 14, 0.76);
+  border: 1px solid rgba(235, 198, 122, 0.54);
+  color: #f8e4b6;
+  box-shadow:
+    0 12px 30px rgba(18, 10, 8, 0.34),
+    0 0 0 6px rgba(235, 198, 122, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
 }
 
-body[data-active-page="3"] .scroll-cue__pill {
-  background: rgba(18, 28, 52, 0.8);
-  border-color: rgba(242, 189, 92, 0.48);
+body[data-active-page="4"] .scroll-prompt__badge {
+  background: rgba(16, 25, 48, 0.8);
+  border-color: rgba(242, 189, 92, 0.62);
 }
 
-.scroll-cue:hover .scroll-cue__pill {
-  background: rgba(34, 21, 18, 0.94);
-  transform: translateY(-2px);
+.scroll-prompt:hover .scroll-prompt__badge {
+  background: rgba(28, 17, 14, 0.9);
+  transform: scale(1.06);
 }
 
-.scroll-cue__label {
-  font-family: var(--font-label);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.scroll-prompt:active .scroll-prompt__badge {
+  transform: scale(0.95);
 }
 
-.scroll-cue__chevron {
-  animation: cueBob 2.4s ease-in-out infinite;
+.scroll-prompt__track {
+  stroke: rgba(248, 228, 182, 0.85);
 }
 
-@keyframes cueBob {
-  0%, 100% { transform: translateY(-1px); opacity: 0.72; }
-  50%      { transform: translateY(2px); opacity: 1; }
+.scroll-prompt__bead {
+  animation: scrollBeadGlide 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Hide scroll cue on the final Closing page (page 6, 0-indexed) */
-body[data-active-page="6"] .scroll-cue {
-  opacity: 0;
-  pointer-events: none;
+.scroll-prompt__chev {
+  stroke: #f8e4b6;
+}
+
+.scroll-prompt__chev--1 {
+  animation: scrollChevCascade 1.9s ease-in-out infinite;
+}
+
+.scroll-prompt__chev--2 {
+  animation: scrollChevCascade 1.9s ease-in-out 0.28s infinite;
+}
+
+@keyframes scrollBeadGlide {
+  0%   { transform: translateY(0); opacity: 0.25; }
+  20%  { opacity: 1; }
+  75%  { transform: translateY(10px); opacity: 0.95; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@keyframes scrollChevCascade {
+  0%, 100% { opacity: 0.26; transform: translateY(-1.5px); }
+  45%      { opacity: 1; transform: translateY(2px); }
 }
 
 /* ==========================================================================
-   Seven-Dot Navigation Rail — Sleek & Tight to Edge on Mobile
+   Bottom-Left Background Music Mute / Unmute Button
+   ========================================================================== */
+
+.audio-toggle {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  left: max(14px, env(safe-area-inset-left, 14px));
+  z-index: 21;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 198, 122, 0.44);
+  background: rgba(34, 21, 18, 0.72);
+  color: #faf4e8;
+  box-shadow: 0 6px 18px rgba(18, 10, 8, 0.26);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+body[data-active-page="4"] .audio-toggle {
+  background: rgba(18, 28, 52, 0.76);
+  border-color: rgba(242, 189, 92, 0.5);
+}
+
+.audio-toggle:hover {
+  background: rgba(34, 21, 18, 0.9);
+  transform: scale(1.05);
+}
+
+.audio-toggle:active {
+  transform: scale(0.95);
+}
+
+.audio-toggle__icon--muted {
+  display: none;
+}
+
+.audio-toggle[aria-pressed="true"] .audio-toggle__icon--on {
+  display: none;
+}
+
+.audio-toggle[aria-pressed="true"] .audio-toggle__icon--muted {
+  display: block;
+}
+
+@media (min-width: 560px) {
+  .audio-toggle {
+    bottom: max(22px, calc(50dvh - min(94dvh, 930px) / 2 + 14px));
+    left: max(16px, calc(50vw - min(94dvh, 930px) * 9 / 32 + 14px));
+  }
+}
+
+/* ==========================================================================
+   Eight-Dot Navigation Rail — Sleek & Tight to Edge on Mobile
    ========================================================================== */
 
 .dot-rail {
@@ -1224,7 +1338,7 @@ body[data-active-page="6"] .scroll-cue {
   border: 0;
   background: transparent;
   width: 34px;
-  height: 34px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1235,7 +1349,7 @@ body[data-active-page="6"] .scroll-cue {
 @media (min-width: 560px) {
   .dot-rail__btn {
     width: 44px;
-    height: 36px;
+    height: 34px;
   }
 }
 
@@ -1276,11 +1390,11 @@ body[data-active-page="6"] .scroll-cue {
 }
 
 @media (max-width: 559px) {
-  body[data-active-page="3"] .dot-rail__pip {
+  body[data-active-page="4"] .dot-rail__pip {
     background-color: rgba(250, 244, 232, 0.44);
     box-shadow: 0 0 0 1px rgba(18, 26, 48, 0.45);
   }
-  body[data-active-page="3"] .dot-rail__btn.is-current .dot-rail__pip {
+  body[data-active-page="4"] .dot-rail__btn.is-current .dot-rail__pip {
     background-color: #f2bd5c;
   }
 }
@@ -1337,7 +1451,7 @@ body[data-active-page="6"] .scroll-cue {
 }
 
 @media (max-width: 559px) {
-  body[data-active-page="3"] .motion-toggle {
+  body[data-active-page="4"] .motion-toggle {
     color: rgba(250, 244, 232, 0.68);
   }
 }
@@ -1349,7 +1463,8 @@ body[data-active-page="6"] .scroll-cue {
 @media (prefers-reduced-motion: reduce) {
   html.js-ready .stage *,
   .stage__art img,
-  .scroll-cue__chevron {
+  .scroll-prompt__bead,
+  .scroll-prompt__chev {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -1357,6 +1472,10 @@ body[data-active-page="6"] .scroll-cue {
     filter: none !important;
   }
 
+  html.js-ready .stage .anim-b-1,
+  html.js-ready .stage .anim-b-2,
+  html.js-ready .stage .anim-b-3,
+  html.js-ready .stage .anim-b-4,
   html.js-ready .stage .anim-line-1,
   html.js-ready .stage .anim-line-2,
   html.js-ready .stage .anim-beat-1,
@@ -1364,6 +1483,7 @@ body[data-active-page="6"] .scroll-cue {
   html.js-ready .stage .anim-rise-1,
   html.js-ready .stage .anim-rise-2,
   html.js-ready .stage .anim-rise-3,
+  html.js-ready .stage .anim-rise-4,
   html.js-ready .stage .anim-filigree,
   html.js-ready .stage .anim-filigree-close,
   html.js-ready .stage .ceremony-script,

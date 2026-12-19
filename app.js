@@ -22,17 +22,18 @@
   const scroller = document.getElementById('inviteScroller');
   const stages = Array.from(document.querySelectorAll('.stage'));
   const dotButtons = Array.from(document.querySelectorAll('.dot-rail__btn'));
-  const scrollCue = document.getElementById('scrollCue');
+  const scrollPrompt = document.getElementById('scrollPrompt');
   const motionToggle = document.getElementById('motionToggle');
+  const bgMusic = document.getElementById('bgMusic');
+  const audioToggle = document.getElementById('audioToggle');
 
   const openingStage = document.getElementById('page-opening');
   const openingVideo = document.getElementById('openingVideo');
   const coverOverlay = document.getElementById('coverOverlay');
-  const openingMoment1 = document.getElementById('openingMoment1');
-  const openingMoment2 = document.getElementById('openingMoment2');
 
   const STAGE_NAMES = [
-    'Opening',
+    'Blessing',
+    'Rohan and Manasi',
     'Mameru',
     'Haldi',
     'Sangeet',
@@ -42,68 +43,109 @@
   ];
 
   const TRANSITION_MS = 900;
-  const BLESSING_FADE_OUT_MS = 7300;
-  const COUPLE_START_MS = 8050;
+  const SCROLL_PROMPT_DELAY_MS = 10000;
+  const BG_MUSIC_VOLUME = 0.5;
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let openingState = openingStage ? (openingStage.dataset.openingState || 'cover') : 'revealed';
-  let openingTimers = [];
-  let coupleStartTime = null;
   let activeIndex = 0;
   let isTransitioning = false;
   let wheelLockUntil = 0;
   let userPausedMotion = false;
+  let userMutedAudio = false;
+  let hasStartedAudio = false;
+  let scrollPromptTimer = null;
   let rafId = null;
 
   /* ------------------------------------------------------------------------
-     Opening Video & Two-Moment Director:
-     Cover (wax seal) -> Play MP4 (7s, muted) -> Last Frame -> Moment 1 (8s) -> Moment 2
+     Background Music Controller (50% volume, plays whenever tab is active)
      ------------------------------------------------------------------------ */
-  function clearOpeningTimers() {
-    while (openingTimers.length) {
-      clearTimeout(openingTimers.pop());
+  function syncAudioButton() {
+    if (!audioToggle) return;
+    audioToggle.setAttribute('aria-pressed', String(userMutedAudio));
+    audioToggle.setAttribute(
+      'aria-label',
+      userMutedAudio ? 'Unmute background music' : 'Mute background music'
+    );
+    audioToggle.setAttribute('title', userMutedAudio ? 'Unmute music' : 'Mute music');
+  }
+
+  function playBgMusic() {
+    if (!bgMusic || userMutedAudio || document.hidden) return;
+    bgMusic.volume = BG_MUSIC_VOLUME;
+    bgMusic.muted = false;
+    const p = bgMusic.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {});
     }
   }
 
-  function enterCoupleMoment(instant) {
-    clearOpeningTimers();
-    if (!openingStage) return;
-    openingStage.dataset.openingMoment = 'couple';
-    if (openingMoment1) openingMoment1.setAttribute('aria-hidden', 'true');
-    if (openingMoment2) openingMoment2.setAttribute('aria-hidden', 'false');
-    coupleStartTime = instant ? null : performance.now();
-  }
-
-  function startOpeningMoments() {
-    if (!openingStage) return;
-    clearOpeningTimers();
-
-    if (reducedMotionQuery.matches) {
-      enterCoupleMoment(true);
-      return;
+  function pauseBgMusic() {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
     }
-
-    openingStage.dataset.openingMoment = 'blessing';
-    if (openingMoment1) openingMoment1.setAttribute('aria-hidden', 'false');
-    if (openingMoment2) openingMoment2.setAttribute('aria-hidden', 'true');
-
-    openingTimers.push(
-      setTimeout(function () {
-        if (openingStage.dataset.openingMoment === 'blessing') {
-          openingStage.dataset.openingMoment = 'blessing-out';
-        }
-      }, BLESSING_FADE_OUT_MS)
-    );
-
-    openingTimers.push(
-      setTimeout(function () {
-        if (openingStage.dataset.openingMoment !== 'couple') {
-          enterCoupleMoment(false);
-        }
-      }, COUPLE_START_MS)
-    );
   }
 
+  if (bgMusic) {
+    bgMusic.volume = BG_MUSIC_VOLUME;
+  }
+  syncAudioButton();
+
+  if (audioToggle) {
+    audioToggle.addEventListener('click', function () {
+      userMutedAudio = !userMutedAudio;
+      if (userMutedAudio) {
+        if (bgMusic) bgMusic.muted = true;
+        pauseBgMusic();
+      } else {
+        if (bgMusic) bgMusic.muted = false;
+        hasStartedAudio = true;
+        playBgMusic();
+      }
+      syncAudioButton();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10-Second Idle Centered Graphic Scroll Prompt (Stages 0–6 only)
+     ------------------------------------------------------------------------ */
+  function hideScrollPrompt() {
+    if (scrollPromptTimer !== null) {
+      clearTimeout(scrollPromptTimer);
+      scrollPromptTimer = null;
+    }
+    if (!scrollPrompt) return;
+    scrollPrompt.classList.remove('is-visible');
+    scrollPrompt.setAttribute('aria-hidden', 'true');
+    scrollPrompt.tabIndex = -1;
+  }
+
+  function scheduleScrollPrompt() {
+    hideScrollPrompt();
+    if (!scrollPrompt || openingState !== 'revealed' || activeIndex >= stages.length - 1) return;
+
+    const targetName = STAGE_NAMES[activeIndex + 1] || 'next page';
+    scrollPrompt.setAttribute('aria-label', `Scroll to ${targetName}`);
+
+    scrollPromptTimer = setTimeout(function () {
+      scrollPromptTimer = null;
+      if (
+        openingState === 'revealed' &&
+        !isTransitioning &&
+        !document.hidden &&
+        activeIndex < stages.length - 1
+      ) {
+        scrollPrompt.classList.add('is-visible');
+        scrollPrompt.removeAttribute('aria-hidden');
+        scrollPrompt.tabIndex = 0;
+      }
+    }, SCROLL_PROMPT_DELAY_MS);
+  }
+
+  /* ------------------------------------------------------------------------
+     Opening Video Director:
+     Cover (wax seal) -> Play MP4 (7s, muted) + Start 50% BG Music -> Stage 0 (1a)
+     ------------------------------------------------------------------------ */
   function revealOpening() {
     if (openingState === 'revealed') return;
     openingState = 'revealed';
@@ -111,13 +153,17 @@
     if (openingVideo && !openingVideo.paused) {
       openingVideo.pause();
     }
-    document.body.classList.remove('is-intro-locked');
+    document.body.classList.remove('is-intro-locked', 'is-cover-active');
     setActiveStage(0);
-    startOpeningMoments();
   }
 
   function startOpeningVideo() {
     if (openingState !== 'cover') return;
+
+    // Unlock and start 50% background music directly inside the user tap gesture
+    document.body.classList.remove('is-cover-active');
+    hasStartedAudio = true;
+    playBgMusic();
 
     if (reducedMotionQuery.matches || !openingVideo) {
       revealOpening();
@@ -141,7 +187,7 @@
   }
 
   if (openingStage && openingState === 'cover') {
-    document.body.classList.add('is-intro-locked');
+    document.body.classList.add('is-intro-locked', 'is-cover-active');
   }
 
   if (coverOverlay) {
@@ -243,17 +289,6 @@
     activeIndex = clamped;
     document.body.dataset.activePage = String(clamped);
 
-    // If the guest scrolls past Page 1 during the 5s Moment 1 blessing,
-    // settle Page 1 cleanly into Moment 2 so the couple awaits if they scroll back.
-    if (
-      clamped !== 0 &&
-      openingStage &&
-      openingState === 'revealed' &&
-      openingStage.dataset.openingMoment !== 'couple'
-    ) {
-      enterCoupleMoment(true);
-    }
-
     stages.forEach((stage, i) => {
       const isNow = i === clamped;
       if (isNow) {
@@ -272,17 +307,7 @@
       else btn.removeAttribute('aria-current');
     });
 
-    if (scrollCue) {
-      if (clamped < stages.length - 1) {
-        scrollCue.setAttribute('aria-label', `Scroll to ${STAGE_NAMES[clamped + 1] || 'next page'}`);
-        scrollCue.removeAttribute('aria-hidden');
-        scrollCue.tabIndex = 0;
-      } else {
-        scrollCue.setAttribute('aria-hidden', 'true');
-        scrollCue.tabIndex = -1;
-      }
-    }
-
+    scheduleScrollPrompt();
     startCeremonyParticles(clamped);
   }
 
@@ -291,6 +316,7 @@
     const clamped = Math.max(0, Math.min(stages.length - 1, targetIndex));
     if (clamped === activeIndex && !isTransitioning) return;
 
+    hideScrollPrompt();
     const targetTop = stages[clamped].offsetTop;
 
     if (reducedMotionQuery.matches) {
@@ -344,6 +370,18 @@
     { passive: false }
   );
 
+  scroller.addEventListener(
+    'scroll',
+    function () {
+      if (isTransitioning || openingState !== 'revealed') return;
+      const currentStage = stages[activeIndex];
+      if (currentStage && Math.abs(scroller.scrollTop - currentStage.offsetTop) > 12) {
+        hideScrollPrompt();
+      }
+    },
+    { passive: true }
+  );
+
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (openingState !== 'revealed') return;
@@ -369,8 +407,9 @@
     });
   });
 
-  if (scrollCue) {
-    scrollCue.addEventListener('click', function () {
+  if (scrollPrompt) {
+    scrollPrompt.addEventListener('click', function () {
+      hideScrollPrompt();
       if (activeIndex < stages.length - 1) {
         goToStage(activeIndex + 1);
       }
@@ -572,7 +611,7 @@
       return alpha;
     }
 
-    if (mode === 'opening') {
+    if (mode === 'opening-blessing' || mode === 'opening-couple') {
       for (let i = 0; i < 42; i++) {
         ambient.push({
           x: Math.random() * w * 0.56,
@@ -701,28 +740,25 @@
       /* --------------------------------------------------------------------
          1. TYPOGRAPHY-SYNCHRONIZED EFFECTS
          -------------------------------------------------------------------- */
-      if (mode === 'opening') {
-        if (openingStage && openingStage.dataset.openingMoment === 'couple' && coupleStartTime !== null) {
-          const coupleElapsed = (now - coupleStartTime) / 1000;
-          if (coupleElapsed >= 0.2 && coupleElapsed <= 1.9) {
-            const box = getRelativeBox(stage, '#nameRohan');
-            if (box) {
-              const p = easeCalligraphy((coupleElapsed - 0.2) / 1.7);
-              const nibX = box.x + box.w * p;
-              const nibY = box.cy + Math.sin(p * Math.PI * 4) * (box.h * 0.16);
-              drawDiamondStar(ctx, nibX, nibY, 6.5, '228, 174, 68', 0.72);
-              if (Math.random() < 0.75) emitPenSpark(nibX, nibY, '226, 168, 62', 0.15);
-            }
+      if (mode === 'opening-couple') {
+        if (elapsed >= 0.2 && elapsed <= 1.9) {
+          const box = getRelativeBox(stage, '#nameRohan');
+          if (box) {
+            const p = easeCalligraphy((elapsed - 0.2) / 1.7);
+            const nibX = box.x + box.w * p;
+            const nibY = box.cy + Math.sin(p * Math.PI * 4) * (box.h * 0.16);
+            drawDiamondStar(ctx, nibX, nibY, 6.5, '228, 174, 68', 0.72);
+            if (Math.random() < 0.75) emitPenSpark(nibX, nibY, '226, 168, 62', 0.15);
           }
-          if (coupleElapsed >= 1.6 && coupleElapsed <= 3.3) {
-            const box = getRelativeBox(stage, '#nameManasi');
-            if (box) {
-              const p = easeCalligraphy((coupleElapsed - 1.6) / 1.7);
-              const nibX = box.x + box.w * p;
-              const nibY = box.cy + Math.cos(p * Math.PI * 4) * (box.h * 0.16);
-              drawDiamondStar(ctx, nibX, nibY, 6.5, '228, 174, 68', 0.72);
-              if (Math.random() < 0.75) emitPenSpark(nibX, nibY, '226, 168, 62', 0.15);
-            }
+        }
+        if (elapsed >= 1.6 && elapsed <= 3.3) {
+          const box = getRelativeBox(stage, '#nameManasi');
+          if (box) {
+            const p = easeCalligraphy((elapsed - 1.6) / 1.7);
+            const nibX = box.x + box.w * p;
+            const nibY = box.cy + Math.cos(p * Math.PI * 4) * (box.h * 0.16);
+            drawDiamondStar(ctx, nibX, nibY, 6.5, '228, 174, 68', 0.72);
+            if (Math.random() < 0.75) emitPenSpark(nibX, nibY, '226, 168, 62', 0.15);
           }
         }
       } else if (mode === 'mameru') {
@@ -849,7 +885,7 @@
       /* --------------------------------------------------------------------
          3. PER-CEREMONY AMBIENT DIRECTORS
          -------------------------------------------------------------------- */
-      if (mode === 'opening') {
+      if (mode === 'opening-blessing' || mode === 'opening-couple') {
         for (const p of ambient) {
           p.y -= p.vy;
           p.x += p.vx + Math.sin(elapsed * 0.9 + p.phase) * 0.14;
@@ -992,8 +1028,24 @@
   }
 
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stopParticles();
-    else if (openingState === 'revealed') startCeremonyParticles(activeIndex);
+    if (document.hidden) {
+      stopParticles();
+      pauseBgMusic();
+      hideScrollPrompt();
+    } else {
+      if (hasStartedAudio && !userMutedAudio) playBgMusic();
+      if (openingState === 'revealed') {
+        startCeremonyParticles(activeIndex);
+        scheduleScrollPrompt();
+      }
+    }
+  });
+
+  window.addEventListener('pagehide', pauseBgMusic);
+  window.addEventListener('pageshow', function () {
+    if (!document.hidden && hasStartedAudio && !userMutedAudio) {
+      playBgMusic();
+    }
   });
 
   window.addEventListener('resize', function () {
@@ -1007,9 +1059,8 @@
     if (openingState === 'revealed') startCeremonyParticles(activeIndex);
   });
 
-  // Start on cover screen if present; otherwise reveal Page 1 directly
+  // Start on cover screen if present; otherwise reveal Stage 0 directly
   if (openingState === 'revealed') {
     setActiveStage(0);
-    startOpeningMoments();
   }
 })();

@@ -26,9 +26,9 @@
     <main class="invite-scroller" id="inviteScroller" aria-label="Rohan and Manasi wedding invitation">
 
       <!-- =================================================================
-           Page 1: Opening — Wax-Seal Cover -> Video -> Moment 1 (Blessing) -> Moment 2 (Couple)
+           Stage 0 (1a): Cover -> 7s Video -> Opening Blessing (Scrolls to 1b)
            ================================================================= -->
-      <section class="stage stage--opening" id="page-opening" data-index="0" data-theme="opening" data-particles="opening" data-opening-state="cover" data-opening-moment="none" aria-labelledby="heading-opening">
+      <section class="stage stage--opening" id="page-opening" data-index="0" data-theme="opening" data-particles="opening-blessing" data-opening-state="cover" aria-label="Opening blessing">
         <div class="stage__art" aria-hidden="true">
           <img class="opening-end-img" src="assets/01-opening-end.jpg" alt="" width="720" height="1280" loading="eager" fetchpriority="high" decoding="async">
           <video
@@ -58,8 +58,8 @@
           <p class="cover-prompt">Click to continue</p>
         </div>
 
-        <!-- Moment 1: The Blessing (~8 seconds, then dissolves gently into Moment 2) -->
-        <div class="copy-zone copy-zone--blessing" id="openingMoment1" aria-hidden="true">
+        <!-- Scene 1a: The Blessing (stays on screen until guest scrolls) -->
+        <div class="copy-zone copy-zone--blessing" id="openingMoment1">
           <svg class="crest-motif anim-b-1" viewBox="0 0 64 16" width="54" height="14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="2" y1="8" x2="22" y2="8" stroke-opacity="0.55"/>
             <path d="M32 2 C34.5 5.2 37.5 6.8 40 8 C37.5 9.2 34.5 10.8 32 14 C29.5 10.8 26.5 9.2 24 8 C26.5 6.8 29.5 5.2 32 2 Z"/>
@@ -88,8 +88,17 @@
             <p class="host-line">invite you to celebrate</p>
           </div>
         </div>
+      </section>
 
-        <!-- Moment 2: The Couple (arrives after Moment 1 and stays on screen) -->
+      <!-- =================================================================
+           Stage 1 (1b): Wedding of Rohan & Manasi (On Scroll)
+           ================================================================= -->
+      <section class="stage stage--couple" id="page-couple" data-index="1" data-theme="opening" data-particles="opening-couple" aria-labelledby="heading-opening">
+        <div class="stage__art" aria-hidden="true">
+          <img src="assets/01-opening-end.jpg" alt="" width="720" height="1280" loading="eager" decoding="async">
+        </div>
+        <canvas class="stage__particles" aria-hidden="true"></canvas>
+
         <div class="copy-zone copy-zone--couple" id="openingMoment2">
           <p class="wedding-lead anim-wedding-lead">Wedding of</p>
           <h1 class="couple-names" id="heading-opening">
@@ -119,9 +128,9 @@
       </section>
 
       <!-- =================================================================
-           Page 2: Mameru — Wet Kumkum Ink & Gold-Leaf Illumination
+           Stage 2: Mameru — Wet Kumkum Ink & Gold-Leaf Illumination
            ================================================================= -->
-      <section class="stage stage--mameru" id="page-mameru" data-index="1" data-theme="mameru" data-particles="mameru" aria-labelledby="heading-mameru">
+      <section class="stage stage--mameru" id="page-mameru" data-index="2" data-theme="mameru" data-particles="mameru" aria-labelledby="heading-mameru">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/02-mameru.jpg" alt="" width="576" height="1024" loading="eager" decoding="async">
         </div>
@@ -142,9 +151,9 @@
       </section>
 
       <!-- =================================================================
-           Page 3: Haldi — Sun-Warmed Saffron, Bougainvillea & Rising Pollen
+           Stage 3: Haldi — Sun-Warmed Saffron, Bougainvillea & Rising Pollen
            ================================================================= -->
-      <section class="stage stage--haldi" id="page-haldi" data-index="2" data-theme="haldi" data-particles="haldi" aria-labelledby="heading-haldi">
+      <section class="stage stage--haldi" id="page-haldi" data-index="3" data-theme="haldi" data-particles="haldi" aria-labelledby="heading-haldi">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/03-haldi.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
         </div>
@@ -165,9 +174,9 @@
       </section>
 
       <!-- =================================================================
-           Page 4: Sangeet — Twilight Indigo, Champagne Gold & Fairy Starlight
+           Stage 4: Sangeet — Twilight Indigo, Champagne Gold & Fairy Starlight
            ================================================================= -->
-      <section class="stage stage--sangeet" id="page-sangeet" data-index="3" data-theme="sangeet" data-particles="sangeet" aria-labelledby="heading-sangeet">
+      <section class="stage stage--sangeet" id="page-sangeet" data-index="4" data-theme="sangeet" data-particles="sangeet" aria-labelledby="heading-sangeet">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/04-sangeet.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
         </div>
@@ -188,9 +197,9 @@
       </section>
 
       <!-- =================================================================
-           Page 5: Marathi Lagna — Paithani Emerald & Sacred Morning Incense
+           Stage 5: Shubh Vivah — Paithani Emerald & Sacred Morning Incense
            ================================================================= -->
-      <section class="stage stage--marathi" id="page-marathi" data-index="4" data-theme="marathi" data-particles="marathi" aria-labelledby="heading-marathi">
+      <section class="stage stage--marathi" id="page-marathi" data-index="5" data-theme="marathi" data-particles="marathi" aria-labelledby="heading-marathi">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/05-marathi-lagna.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
         </div>
@@ -211,9 +220,9 @@
       </section>
 
       <!-- =================================================================
-           Page 6: Hastmilap — Royal Arch Crimson & Full-Canvas Floating Embers
+           Stage 6: Hastmilap — Royal Arch Crimson & Full-Canvas Floating Embers
            ================================================================= -->
-      <section class="stage stage--hastmilap" id="page-hastmilap" data-index="5" data-theme="hastmilap" data-particles="hastmilap" aria-labelledby="heading-hastmilap">
+      <section class="stage stage--hastmilap" id="page-hastmilap" data-index="6" data-theme="hastmilap" data-particles="hastmilap" aria-labelledby="heading-hastmilap">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/06-hastmilap.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
         </div>
@@ -234,9 +243,9 @@
       </section>
 
       <!-- =================================================================
-           Page 7: Closing — Warm Blessing, Signature & "Time till we meet"
+           Stage 7: Closing — Warm Blessing, Signature & "Time till we meet"
            ================================================================= -->
-      <section class="stage stage--closing" id="page-closing" data-index="6" data-theme="closing" data-particles="closing" aria-labelledby="heading-closing">
+      <section class="stage stage--closing" id="page-closing" data-index="7" data-theme="closing" data-particles="closing" aria-labelledby="heading-closing">
         <div class="stage__art" aria-hidden="true">
           <img src="assets/07-closing.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
         </div>
@@ -280,30 +289,65 @@
               </div>
             </div>
           </div>
+
+          <a
+            class="directions-btn anim-rise-4"
+            href="https://maps.app.goo.gl/8eyZcTgzeWatF2V59"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="directions-btn__icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Get Directions</span>
+          </a>
         </div>
       </section>
 
     </main>
 
-    <!-- Persistent bottom scroll indicator (visible on Pages 1–6, hidden on cover/video & Closing) -->
-    <button type="button" class="scroll-cue" id="scrollCue" aria-label="Scroll to next ceremony">
-      <span class="scroll-cue__pill">
-        <span class="scroll-cue__label">Scroll</span>
-        <svg class="scroll-cue__chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="4 6 8 10 12 6"/>
+    <!-- Background music (plays at 50% volume whenever the invitation tab is active) -->
+    <audio id="bgMusic" src="assets/bg-music.mp3" preload="auto" loop playsinline></audio>
+
+    <!-- Centered graphic-only scroll prompt (appears after 10s idle on scrollable stages 0–6) -->
+    <button type="button" class="scroll-prompt" id="scrollPrompt" aria-label="Scroll to next page" aria-hidden="true" tabindex="-1">
+      <span class="scroll-prompt__badge" aria-hidden="true">
+        <svg class="scroll-prompt__svg" viewBox="0 0 44 56" width="38" height="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Tactile scroll capsule with animated gliding bead -->
+          <rect class="scroll-prompt__track" x="14" y="4" width="16" height="26" rx="8" stroke-width="1.6"/>
+          <circle class="scroll-prompt__bead" cx="22" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          <!-- Cascading downward chevrons -->
+          <polyline class="scroll-prompt__chev scroll-prompt__chev--1" points="15 36 22 43 29 36" stroke-width="1.8"/>
+          <polyline class="scroll-prompt__chev scroll-prompt__chev--2" points="15 44 22 51 29 44" stroke-width="1.8"/>
         </svg>
       </span>
     </button>
 
-    <!-- Seven-dot ceremony rail -->
+    <!-- Bottom-left background music mute/unmute control -->
+    <button type="button" class="audio-toggle" id="audioToggle" aria-label="Mute background music" aria-pressed="false" title="Mute music">
+      <svg class="audio-toggle__icon audio-toggle__icon--on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg class="audio-toggle__icon audio-toggle__icon--muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+    </button>
+
+    <!-- Eight-dot ceremony rail -->
     <nav class="dot-rail" aria-label="Invitation pages">
-      <button type="button" class="dot-rail__btn" data-target="0" aria-label="Opening" aria-current="step"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="1" aria-label="Mameru"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="2" aria-label="Haldi"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="3" aria-label="Sangeet"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="4" aria-label="Shubh Vivah"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="5" aria-label="Hastmilap"><span class="dot-rail__pip"></span></button>
-      <button type="button" class="dot-rail__btn" data-target="6" aria-label="Closing and countdown"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="0" aria-label="Blessing" aria-current="step"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="1" aria-label="Rohan and Manasi"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="2" aria-label="Mameru"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="3" aria-label="Haldi"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="4" aria-label="Sangeet"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="5" aria-label="Shubh Vivah"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="6" aria-label="Hastmilap"><span class="dot-rail__pip"></span></button>
+      <button type="button" class="dot-rail__btn" data-target="7" aria-label="Closing and countdown"><span class="dot-rail__pip"></span></button>
     </nav>
 
     <!-- Discreet ambient motion pause control -->
