@@ -456,13 +456,13 @@ body.is-cover-active .audio-toggle {
   gap: 1.7cqh;
 }
 
-/* Moment 2: The Couple (right of 40% doorway, clear of dot rail & wooden bench below) */
+/* Stage 1 (1b): The Couple (centered in calm cream plaster right of carved mandir & above samai lamp) */
 .copy-zone--couple {
-  left: 40%;
-  right: 9.5%;
-  top: 7.5%;
-  bottom: 43%;
-  gap: 1.35cqh;
+  left: 41%;
+  right: 9%;
+  top: 11%;
+  bottom: 36%;
+  gap: 1.45cqh;
 }
 
 .wedding-lead {
@@ -484,10 +484,10 @@ body.is-cover-active .audio-toggle {
     bottom: 43%;
   }
   .copy-zone--couple {
-    left: 43%;
+    left: 44%;
     right: 5%;
-    top: 8%;
-    bottom: 43%;
+    top: 11%;
+    bottom: 36%;
   }
 }
 
