@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rohan & Manasi — Mobile-First Joyful Watercolor Wedding E-Invite
+   Manasi & Rohan — Mobile-First Joyful Watercolor Wedding E-Invite
    Typography:
      - Couple Names: Fleur De Leah (full decorative floral wedding calligraphy)
      - Ceremony Titles & Thank you: Style Script (joyful celebratory script)
@@ -26,12 +26,11 @@
 /* Adaptive desktop backdrop tint harmonized to each painting */
 body[data-active-page="0"] { --backdrop-color: #211612; }
 body[data-active-page="1"] { --backdrop-color: #211612; }
-body[data-active-page="2"] { --backdrop-color: #231815; }
-body[data-active-page="3"] { --backdrop-color: #26180c; }
-body[data-active-page="4"] { --backdrop-color: #0d1426; }
-body[data-active-page="5"] { --backdrop-color: #131f19; }
-body[data-active-page="6"] { --backdrop-color: #261412; }
-body[data-active-page="7"] { --backdrop-color: #1c1614; }
+body[data-active-page="2"] { --backdrop-color: #26180c; }
+body[data-active-page="3"] { --backdrop-color: #0d1426; }
+body[data-active-page="4"] { --backdrop-color: #131f19; }
+body[data-active-page="5"] { --backdrop-color: #261412; }
+body[data-active-page="6"] { --backdrop-color: #1c1614; }
 
 /* Base Reset — Mobile-First Touch & Safe-Area Ready */
 *, *::before, *::after {
@@ -184,17 +183,7 @@ html, body {
   --ornament: #7b4e0c;
 }
 
-/* Page 2: Mameru — Wet Kumkum Vermilion, Patola Emerald & Antique Brass */
-.stage--mameru {
-  background-color: #f7efdd;
-  --hero-color: #8c1524;
-  --ink: #331c14;
-  --muted: #5e3f32;
-  --accent: #16563b;
-  --ornament: #996816;
-}
-
-/* Page 3: Haldi — Sun-Baked Saffron-Ochre & Bougainvillea Rani Magenta */
+/* Page 2: Haldi — Sun-Baked Saffron-Ochre & Bougainvillea Rani Magenta */
 .stage--haldi {
   background-color: #f4e5c8;
   --hero-color: #934106;
@@ -449,11 +438,11 @@ body.is-cover-active .audio-toggle {
 
 /* Moment 1: The Blessing (centered in calm upper ivory plaster right of 40% doorway) */
 .copy-zone--blessing {
-  left: 40%;
-  right: 9%;
-  top: 8%;
-  bottom: 43%;
-  gap: 1.7cqh;
+  left: 39.5%;
+  right: 7.5%;
+  top: 5%;
+  bottom: 42%;
+  gap: 1.45cqh;
 }
 
 /* Stage 1 (1b): The Couple (centered in calm cream plaster right of carved mandir & above samai lamp) */
@@ -478,10 +467,10 @@ body.is-cover-active .audio-toggle {
 
 @media (min-width: 560px) {
   .copy-zone--blessing {
-    left: 43%;
-    right: 5%;
-    top: 8.5%;
-    bottom: 43%;
+    left: 41.5%;
+    right: 4.5%;
+    top: 5.5%;
+    bottom: 42%;
   }
   .copy-zone--couple {
     left: 44%;
@@ -497,15 +486,31 @@ body.is-cover-active .audio-toggle {
   height: auto;
 }
 
+.invocation-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4cqh;
+  margin-top: -0.45cqh;
+}
+
 .invocation {
   font-family: var(--font-label);
   font-weight: 600;
-  font-size: clamp(9.2px, 2.35cqi, 12.2px);
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-top: -0.5cqh;
-  text-wrap: balance;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.invocation--primary {
+  font-size: clamp(11.2px, 2.85cqi, 14.2px);
+}
+
+.invocation--secondary {
+  font-size: clamp(9.2px, 2.35cqi, 12.2px);
+  letter-spacing: 0.13em;
 }
 
 .blessing-group,
@@ -513,7 +518,7 @@ body.is-cover-active .audio-toggle {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55cqh;
+  gap: 0.45cqh;
 }
 
 .blessing-lead,
@@ -521,17 +526,34 @@ body.is-cover-active .audio-toggle {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(14.5px, 3.85cqi, 19px);
-  line-height: 1.3;
+  font-size: clamp(14px, 3.7cqi, 18.5px);
+  line-height: 1.28;
   color: var(--muted);
 }
 
 .blessing-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15cqh;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(15.5px, 3.9cqi, 21px);
-  line-height: 1.3;
+  font-size: clamp(14.8px, 3.75cqi, 19.5px);
+  line-height: 1.24;
   color: var(--ink);
+}
+
+.blessing-person {
+  margin: 0;
+}
+
+.blessing-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.92em;
+  line-height: 1.05;
+  color: var(--accent);
 }
 
 .blessing-filigree {
@@ -541,8 +563,8 @@ body.is-cover-active .audio-toggle {
 .host-name {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(17px, 4.35cqi, 23px);
-  line-height: 1.26;
+  font-size: clamp(16.5px, 4.25cqi, 22px);
+  line-height: 1.24;
   color: var(--hero-color);
   text-wrap: balance;
 }
@@ -636,19 +658,10 @@ body.is-cover-active .audio-toggle {
 }
 
 /* ==========================================================================
-   Pages 2–7: Mobile-First Artwork-Mapped Copy Zones (360–430px primary)
+   Pages 2–6: Mobile-First Artwork-Mapped Copy Zones (360–430px primary)
    ========================================================================== */
 
-/* Page 2: Mameru — Right of carved pillar, clear of dot rail */
-.copy-zone--mameru {
-  left: 21%;
-  right: 10%;
-  top: 13%;
-  bottom: 47%;
-  gap: 2.1cqh;
-}
-
-/* Page 3: Haldi — Left of bougainvillea & marigold garlands */
+/* Page 2: Haldi — Left of bougainvillea & marigold garlands */
 .copy-zone--haldi {
   left: 6%;
   right: 29%;
@@ -657,7 +670,7 @@ body.is-cover-active .audio-toggle {
   gap: 2.1cqh;
 }
 
-/* Page 4: Sangeet — Twilight night sky left of fairy-light pergola */
+/* Page 3: Sangeet — Twilight night sky left of fairy-light pergola */
 .copy-zone--sangeet {
   left: 2.5%;
   right: 39%;
@@ -666,7 +679,7 @@ body.is-cover-active .audio-toggle {
   gap: 2.2cqh;
 }
 
-/* Page 5: Shubh Vivah — Symmetrical center between twin teak pillars */
+/* Page 4: Shubh Vivah — Symmetrical center between twin teak pillars */
 .copy-zone--marathi {
   left: 10%;
   right: 11%;
@@ -675,7 +688,7 @@ body.is-cover-active .audio-toggle {
   gap: 2.1cqh;
 }
 
-/* Page 6: Hastmilap — Generous right clearance so the 'p' never nears edge! */
+/* Page 5: Hastmilap — Generous right clearance so the 'p' never nears edge! */
 .copy-zone--hastmilap {
   left: 23%;
   right: 12%;
@@ -684,7 +697,7 @@ body.is-cover-active .audio-toggle {
   gap: 2.0cqh;
 }
 
-/* Page 7: Closing — Warm dusk wall left of lamp-lit doorway */
+/* Page 6: Closing — Warm dusk wall left of lamp-lit doorway */
 .copy-zone--closing {
   left: 5.5%;
   right: 29%;
@@ -695,11 +708,6 @@ body.is-cover-active .audio-toggle {
 
 /* Desktop 9:16 exact frame adjustments */
 @media (min-width: 560px) {
-  .copy-zone--mameru {
-    left: 25%;
-    right: 6%;
-    top: 13%;
-  }
   .copy-zone--haldi {
     left: 6%;
     right: 32%;
@@ -989,7 +997,7 @@ html.js-ready .stage--opening[data-opening-state="revealed"].is-active .anim-b-4
   animation: gentleRise 950ms var(--ease-out-expo) 1600ms both;
 }
 
-/* --- STAGE 1 (1b): WEDDING OF ROHAN & MANASI (on scroll; synced to JS golden pen nib!) --- */
+/* --- STAGE 1 (1b): WEDDING OF MANASI & ROHAN (on scroll; synced to JS golden pen nib!) --- */
 html.js-ready .stage--couple:not(.is-active) .name-decorative {
   opacity: 0;
   clip-path: inset(-12% 100% -12% 0);
@@ -1016,17 +1024,7 @@ html.js-ready .stage--couple.is-active .anim-plaque {
   animation: gentleRise 950ms var(--ease-out-expo) 2950ms both;
 }
 
-/* --- PAGE 2: MAMERU (Slow wet kumkum ink bloom: 0.45s -> 2.25s) --- */
-html.js-ready .stage--mameru:not(.is-active) .ceremony-script--mameru {
-  opacity: 0;
-  clip-path: inset(-12% 100% -12% 0);
-  filter: blur(2.5px);
-}
-html.js-ready .stage--mameru.is-active .ceremony-script--mameru {
-  animation: wetInkBloom 1800ms var(--ease-calligraphy) 450ms both;
-}
-
-/* --- PAGE 3: HALDI (Slow sun-warmed turmeric glow: 0.45s -> 2.35s) --- */
+/* --- PAGE 2: HALDI (Slow sun-warmed turmeric glow: 0.45s -> 2.35s) --- */
 html.js-ready .stage--haldi:not(.is-active) .ceremony-script--haldi {
   opacity: 0;
   color: #d4890a;
@@ -1036,7 +1034,7 @@ html.js-ready .stage--haldi.is-active .ceremony-script--haldi {
   animation: haldiSunWarm 1900ms var(--ease-out-expo) 450ms both;
 }
 
-/* --- PAGE 4: SANGEET (Luminous light sweep + musical beats: 2.15s, 2.75s) --- */
+/* --- PAGE 3: SANGEET (Luminous light sweep + musical beats: 2.15s, 2.75s) --- */
 html.js-ready .stage--sangeet:not(.is-active) .ceremony-script--sangeet {
   opacity: 0;
   clip-path: inset(-12% 100% -12% 0);
@@ -1054,7 +1052,7 @@ html.js-ready .stage--sangeet.is-active .anim-beat-2 {
   animation: gentleRise 800ms var(--ease-out-expo) 2750ms both;
 }
 
-/* --- PAGE 5: MARATHI LAGNA (Slow center-outward antarpat parting: 0.45s -> 2.35s) --- */
+/* --- PAGE 4: MARATHI LAGNA (Slow center-outward antarpat parting: 0.45s -> 2.35s) --- */
 html.js-ready .stage--marathi:not(.is-active) .ceremony-script--marathi {
   opacity: 0;
   clip-path: inset(-12% 50% -12% 50%);
@@ -1063,7 +1061,7 @@ html.js-ready .stage--marathi.is-active .ceremony-script--marathi {
   animation: antarpatPart 1900ms var(--ease-out-expo) 450ms both;
 }
 
-/* --- PAGE 6: HASTMILAP (Warm diagonal sunbeam & firelight reveal: 0.45s -> 2.30s) --- */
+/* --- PAGE 5: HASTMILAP (Warm diagonal sunbeam & firelight reveal: 0.45s -> 2.30s) --- */
 html.js-ready .stage--hastmilap:not(.is-active) .ceremony-script--hastmilap {
   opacity: 0;
   clip-path: inset(-12% 100% -12% 0);
@@ -1072,7 +1070,7 @@ html.js-ready .stage--hastmilap.is-active .ceremony-script--hastmilap {
   animation: sunbeamReveal 1850ms var(--ease-calligraphy) 450ms both;
 }
 
-/* Shared graceful details cascade for Pages 2, 3, 5, 6 */
+/* Shared graceful details cascade for Pages 2, 4, 5 */
 html.js-ready .stage.is-active .anim-filigree {
   animation: drawFiligree 850ms var(--ease-out-expo) 1950ms both;
 }
@@ -1083,7 +1081,7 @@ html.js-ready .stage.is-active .anim-line-2 {
   animation: gentleRise 850ms var(--ease-out-expo) 2750ms both;
 }
 
-/* --- PAGE 7: CLOSING (Warm blessing -> Thank you signature -> Live countdown) --- */
+/* --- PAGE 6: CLOSING (Warm blessing -> Thank you signature -> Live countdown) --- */
 html.js-ready .stage--closing:not(.is-active) .anim-thanks {
   opacity: 0;
   clip-path: inset(-12% 100% -12% 0);
@@ -1128,12 +1126,6 @@ html.js-ready .stage--closing.is-active .anim-rise-4 {
   100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); }
 }
 
-@keyframes wetInkBloom {
-  0%   { opacity: 0.2; clip-path: inset(-12% 100% -12% 0); filter: blur(2.5px); }
-  65%  { opacity: 0.92; filter: blur(0.6px); }
-  100% { opacity: 1; clip-path: inset(-12% 0% -12% 0); filter: blur(0); }
-}
-
 @keyframes haldiSunWarm {
   0%   { opacity: 0; color: #da8f0d; transform: translateY(14px); text-shadow: 0 0 28px rgba(235, 166, 26, 0.65); }
   45%  { opacity: 1; color: #b86607; transform: translateY(2px); text-shadow: 0 0 22px rgba(235, 166, 26, 0.45); }
@@ -1158,7 +1150,7 @@ html.js-ready .stage--closing.is-active .anim-rise-4 {
 }
 
 /* ==========================================================================
-   Centered Pure-Graphic Scroll Prompt (Fades in after 10s idle on Stages 0–6)
+   Centered Pure-Graphic Scroll Prompt (Fades in after 10s idle on Stages 0–5)
    ========================================================================== */
 
 .scroll-prompt {
@@ -1208,7 +1200,7 @@ html.js-ready .stage--closing.is-active .anim-rise-4 {
   transition: transform 220ms var(--ease-out-expo), background-color 220ms ease;
 }
 
-body[data-active-page="4"] .scroll-prompt__badge {
+body[data-active-page="3"] .scroll-prompt__badge {
   background: rgba(16, 25, 48, 0.8);
   border-color: rgba(242, 189, 92, 0.62);
 }
@@ -1279,7 +1271,7 @@ body[data-active-page="4"] .scroll-prompt__badge {
   cursor: pointer;
 }
 
-body[data-active-page="4"] .audio-toggle {
+body[data-active-page="3"] .audio-toggle {
   background: rgba(18, 28, 52, 0.76);
   border-color: rgba(242, 189, 92, 0.5);
 }
@@ -1313,7 +1305,7 @@ body[data-active-page="4"] .audio-toggle {
 }
 
 /* ==========================================================================
-   Eight-Dot Navigation Rail — Sleek & Tight to Edge on Mobile
+   Seven-Dot Navigation Rail — Sleek & Tight to Edge on Mobile
    ========================================================================== */
 
 .dot-rail {
@@ -1390,11 +1382,11 @@ body[data-active-page="4"] .audio-toggle {
 }
 
 @media (max-width: 559px) {
-  body[data-active-page="4"] .dot-rail__pip {
+  body[data-active-page="3"] .dot-rail__pip {
     background-color: rgba(250, 244, 232, 0.44);
     box-shadow: 0 0 0 1px rgba(18, 26, 48, 0.45);
   }
-  body[data-active-page="4"] .dot-rail__btn.is-current .dot-rail__pip {
+  body[data-active-page="3"] .dot-rail__btn.is-current .dot-rail__pip {
     background-color: #f2bd5c;
   }
 }
@@ -1451,7 +1443,7 @@ body[data-active-page="4"] .audio-toggle {
 }
 
 @media (max-width: 559px) {
-  body[data-active-page="4"] .motion-toggle {
+  body[data-active-page="3"] .motion-toggle {
     color: rgba(250, 244, 232, 0.68);
   }
 }

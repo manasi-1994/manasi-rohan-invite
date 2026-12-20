@@ -1,16 +1,15 @@
 /* ==========================================================================
-   Rohan & Manasi — Mobile-First Wedding E-Invite Engine
+   Manasi & Rohan — Mobile-First Wedding E-Invite Engine
    - One-stage-per-swipe 900ms cubic-bezier(0.7, 0, 0.2, 1) navigation
-   - Live "Time till we meet" countdown to 2 Feb 2027 10:30 AM IST
-   - 7 distinct Canvas 2D directors synced to each ceremony's typography:
+   - Live "Time till we meet" countdown to 2 Feb 2027 7:00 AM IST
+   - 6 distinct Canvas 2D directors synced to each ceremony's typography:
        1. Opening: Sunlit doorway dust + golden calligraphy pen-nib trail
-       2. Mameru: Wet kumkum ink bloom + 24k gold-leaf foil shimmer
-       3. Haldi: Buoyant rising turmeric pollen & bougainvillea dust surge
-       4. Sangeet: Fairy-light diamond starbursts + musical beat pulses
-       5. Marathi Lagna: Sacred rising incense/dhoop light ribbons + samai flame
+       2. Haldi: Buoyant rising turmeric pollen & bougainvillea dust surge
+       3. Sangeet: Fairy-light diamond starbursts + musical beat pulses
+       4. Marathi Lagna: Sacred rising incense/dhoop light ribbons + samai flame
           aura + parting golden-emerald antarpat light veil (NO sparkles!)
-       6. Hastmilap: Warm glowing havan embers floating across the ENTIRE page
-       7. Closing: Floating diya & lantern embers + final candle-gold signature
+       5. Hastmilap: Warm glowing havan embers floating across the ENTIRE page
+       6. Closing: Floating diya & lantern embers + final candle-gold signature
    - Strict rule: NOTHING FALLS on any page.
    ========================================================================== */
 
@@ -33,8 +32,7 @@
 
   const STAGE_NAMES = [
     'Blessing',
-    'Rohan and Manasi',
-    'Mameru',
+    'Manasi and Rohan',
     'Haldi',
     'Sangeet',
     'Shubh Vivah',
@@ -107,7 +105,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10-Second Idle Centered Graphic Scroll Prompt (Stages 0–6 only)
+     10-Second Idle Centered Graphic Scroll Prompt (Stages 0–5 only)
      ------------------------------------------------------------------------ */
   function hideScrollPrompt() {
     if (scrollPromptTimer !== null) {
@@ -656,21 +654,6 @@
           rgb: i % 3 === 0 ? '234, 182, 86' : '212, 152, 62',
         });
       }
-    } else if (mode === 'mameru') {
-      for (let i = 0; i < 40; i++) {
-        const nearBottom = i < 28;
-        ambient.push({
-          x: nearBottom ? w * (0.34 + Math.random() * 0.62) : w * (0.12 + Math.random() * 0.78),
-          y: nearBottom ? h * (0.50 + Math.random() * 0.44) : h * (0.14 + Math.random() * 0.38),
-          r: 2.0 + Math.random() * 2.8,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.016 + Math.random() * 0.026,
-          rot: Math.random() * Math.PI,
-          isStar: i % 3 === 0,
-          alpha: 0.42 + Math.random() * 0.4,
-          rgb: i % 4 === 0 ? '186, 56, 72' : '212, 158, 52',
-        });
-      }
     } else if (mode === 'haldi') {
       for (let i = 0; i < 48; i++) {
         const isRose = i % 5 === 0;
@@ -774,7 +757,7 @@
          -------------------------------------------------------------------- */
       if (mode === 'opening-couple') {
         if (elapsed >= 0.2 && elapsed <= 1.9) {
-          const box = getRelativeBox(stage, '#nameRohan');
+          const box = getRelativeBox(stage, '#nameManasi');
           if (box) {
             const p = easeCalligraphy((elapsed - 0.2) / 1.7);
             const nibX = box.x + box.w * p;
@@ -784,26 +767,13 @@
           }
         }
         if (elapsed >= 1.6 && elapsed <= 3.3) {
-          const box = getRelativeBox(stage, '#nameManasi');
+          const box = getRelativeBox(stage, '#nameRohan');
           if (box) {
             const p = easeCalligraphy((elapsed - 1.6) / 1.7);
             const nibX = box.x + box.w * p;
             const nibY = box.cy + Math.cos(p * Math.PI * 4) * (box.h * 0.16);
             drawDiamondStar(ctx, nibX, nibY, 6.5, '228, 174, 68', 0.72);
             if (Math.random() < 0.75) emitPenSpark(nibX, nibY, '226, 168, 62', 0.15);
-          }
-        }
-      } else if (mode === 'mameru') {
-        if (elapsed >= 0.45 && elapsed <= 2.25) {
-          const box = getRelativeBox(stage, '#heading-mameru');
-          if (box) {
-            const p = easeCalligraphy((elapsed - 0.45) / 1.8);
-            const frontX = box.x + box.w * p;
-            const frontY = box.cy + (Math.random() - 0.5) * (box.h * 0.42);
-            drawDiamondStar(ctx, frontX, box.cy, 7, '218, 166, 56', 0.65);
-            if (Math.random() < 0.85) {
-              emitPenSpark(frontX, frontY, Math.random() < 0.35 ? '186, 46, 62' : '222, 168, 54', 0.1);
-            }
           }
         }
       } else if (mode === 'haldi') {
@@ -928,16 +898,6 @@
           let a = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsed * 1.4 + p.phase))) * p.alpha;
           a = capIfOverText(p.x, p.y, a, 0.24);
           drawSoftOrb(ctx, p.x, p.y, p.r, p.rgb, a);
-        }
-      } else if (mode === 'mameru') {
-        for (const p of ambient) {
-          p.phase += p.speed;
-          const dx = p.x + Math.cos(elapsed * 0.6 + p.phase) * 1.6;
-          const dy = p.y + Math.sin(elapsed * 0.8 + p.phase) * 2.0;
-          let a = (0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(p.phase * 2.1), 2)) * p.alpha;
-          a = capIfOverText(dx, dy, a, 0.24);
-          if (p.isStar) drawDiamondStar(ctx, dx, dy, p.r * 1.65, p.rgb, a);
-          else drawGoldFoilFleck(ctx, dx, dy, p.r, p.rot + elapsed * 0.3, p.rgb, a * 0.85);
         }
       } else if (mode === 'haldi') {
         const warmBoost = elapsed >= 0.45 && elapsed <= 2.45 ? 1.55 : 1.0;
